@@ -1,0 +1,18 @@
+{
+  "pr": 2,
+  "review": 6516118353,
+  "head": "679cb40c4491224276af89882670ae5aeadc9dca",
+  "reviewer": "arifruette",
+  "summary": "[Synthetic test review, submitted by automation] Add a short Swift doc comment about blank queries and preserving duplicate names. Preserve the existing search contract.",
+  "comments": [
+    {
+      "id": 5061955059,
+      "path": "ios/Search.swift",
+      "line": null,
+      "side": null,
+      "body": "Use an explicit closure parameter named player instead of $0 in filter. No change to matching semantics.",
+      "diff_hunk": "@@ -0,0 +1,7 @@\n+import Foundation\n+\n+func search(_ players: [String], query: String) -> [String] {\n+    let term = query.trimmingCharacters(in: .whitespacesAndNewlines)\n+    guard !term.isEmpty else { return [] }\n+    return players.filter { $0.range(of: term, options: .caseInsensitive) != nil }"
+    }
+  ]
+}
+
